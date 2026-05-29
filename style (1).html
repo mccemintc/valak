@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EM MEU NOME</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:
+    radial-gradient(circle at center, rgba(120,0,0,.15), transparent 35%),
+    linear-gradient(to bottom,#020202,#000);
+  font-family:'Creepster', cursive;
+  overflow:hidden;
+  color:white;
+  height:100vh;
+}
+
+.tela{
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.caixa{
+  width:90%;
+  max-width:750px;
+  padding:40px;
+  background:rgba(0,0,0,.72);
+  border:1px solid #6d0000;
+  box-shadow:0 0 40px rgba(255,0,0,.3), inset 0 0 25px rgba(90,0,0,.25);
+  text-align:center;
+  position:relative;
+  z-index:4;
+}
+
+.titulo-glitch{
+  font-size:78px;
+  color:white;
+  letter-spacing:5px;
+  text-shadow:3px 0 red, -3px 0 cyan, 0 0 30px red;
+  animation:glitch .7s infinite;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0);}
+  20%{transform:translate(-3px,2px);}
+  40%{transform:translate(3px,-2px);}
+  60%{transform:translate(-2px,1px);}
+  80%{transform:translate(2px,-1px);}
+  100%{transform:translate(0);}
+}
+
+p{
+  margin-top:20px;
+  font-size:32px;
+  color:#d5d5d5;
+}
+
+input{
+  width:100%;
+  max-width:520px;
+  margin-top:25px;
+  padding:18px;
+  font-size:28px;
+  background:#050505;
+  border:2px solid #8b0000;
+  color:white;
+  text-align:center;
+  font-family:'Creepster', cursive;
+  outline:none;
+  box-shadow:0 0 20px #5c0000;
+}
+
+button{
+  margin-top:25px;
+  padding:16px 45px;
+  font-size:30px;
+  background:#650000;
+  color:white;
+  border:2px solid red;
+  font-family:'Creepster', cursive;
+  cursor:pointer;
+  box-shadow:0 0 25px red;
+  transition:.2s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  background:red;
+}
+
+.erro{
+  display:none;
+  margin-top:25px;
+  font-size:34px;
+  color:red;
+  text-shadow:0 0 15px red;
+}
+
+.camera{
+  position:fixed;
+  top:25px;
+  right:35px;
+  color:#ff2a2a;
+  font-size:24px;
+  text-shadow:0 0 15px red;
+  z-index:6;
+}
+
+.ruido{
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.03) 0px,
+      rgba(255,255,255,.03) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  opacity:.22;
+  pointer-events:none;
+  z-index:5;
+  animation:ruido .2s infinite;
+}
+
+@keyframes ruido{
+  from{opacity:.15;}
+  to{opacity:.3;}
+}
+
+.freira-lateral{
+  position:fixed;
+  right:5%;
+  top:10%;
+  width:340px;
+  opacity:.14;
+  filter:drop-shadow(0 0 25px red);
+  animation:piscarFreira 5s infinite;
+  z-index:1;
+}
+
+@keyframes piscarFreira{
+  0%,70%,100%{opacity:.12;}
+  75%{opacity:.7;}
+  77%{opacity:.03;}
+  80%{opacity:.5;}
+}
+
+.cruzes{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:1;
+  pointer-events:none;
+}
+
+.cruz{
+  position:absolute;
+  color:rgba(255,255,255,.07);
+  font-size:90px;
+  text-shadow:0 0 10px rgba(255,255,255,.12), 0 0 25px rgba(255,0,0,.12);
+  transition:1.2s;
+  user-select:none;
+}
+
+.cruz:nth-child(1){top:8%;left:5%;}
+.cruz:nth-child(2){top:18%;right:8%;}
+.cruz:nth-child(3){bottom:12%;left:10%;}
+.cruz:nth-child(4){bottom:18%;right:12%;}
+.cruz:nth-child(5){top:40%;left:2%;}
+.cruz:nth-child(6){top:55%;right:4%;}
+.cruz:nth-child(7){top:72%;left:35%;}
+.cruz:nth-child(8){top:25%;left:45%;}
+
+.girar{
+  transform:rotate(180deg) scale(1.2);
+  color:rgba(255,0,0,.2);
+  text-shadow:0 0 20px red, 0 0 40px darkred;
+}
+
+#freiraJump{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  opacity:0;
+  pointer-events:none;
+  transition:.15s;
+}
+
+#freiraJump img{
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  filter:contrast(140%) brightness(70%) saturate(80%);
+  animation:glitchFreira .08s infinite;
+}
+
+@keyframes glitchFreira{
+  0%{transform:translate(0);}
+  25%{transform:translate(-8px,5px) scale(1.02);}
+  50%{transform:translate(8px,-5px) scale(1.01);}
+  75%{transform:translate(-5px,-2px);}
+  100%{transform:translate(0);}
+}
+
+.tremer{
+  animation:tremer .12s infinite;
+}
+
+@keyframes tremer{
+  0%{transform:translate(2px,2px);}
+  25%{transform:translate(-3px,1px);}
+  50%{transform:translate(3px,-2px);}
+  75%{transform:translate(-2px,-3px);}
+  100%{transform:translate(0);}
+}
+
+#paginaFinal{
+  display:none;
+  overflow:auto;
+  padding:30px 0;
+}
+
+.charada{
+  margin-top:20px;
+  font-size:32px;
+  line-height:1.4;
+  color:#dddddd;
+}
+
+.imagem-charada{
+  margin:25px auto 0;
+  width:100%;
+  max-width:1000px;
+  height:1000px;
+  border:3px solid #8b0000;
+  background:#050505;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 35px red, inset 0 0 25px #320000;
+  overflow:hidden;
+}
+
+.imagem-charada img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.segundaResposta{
+  margin-top:25px;
+}
+
+.mensagemFinal{
+  display:none;
+  margin-top:30px;
+  padding:30px;
+  border:2px solid darkred;
+  background:rgba(60,0,0,.25);
+  color:#ff4444;
+  font-size:38px;
+  line-height:1.5;
+  text-shadow:0 0 10px red, 0 0 25px darkred;
+  box-shadow:0 0 35px rgba(255,0,0,.3), inset 0 0 25px rgba(255,0,0,.1);
+  animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+  0%{opacity:.7;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.02);}
+  100%{opacity:.7;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ruido"></div>
+
+<div class="camera">REC ●</div>
+
+<div class="cruzes">
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+  <div class="cruz">✞</div>
+</div>
+
+<img src="freira.png" class="freira-lateral">
+
+<section class="tela" id="paginaSenha">
+  <div class="caixa">
+    <h1 class="titulo-glitch">QUAL É A CHAVE?</h1>
+
+    <p>Somente os dignos sabem...</p>
+
+    <input id="senha" placeholder="Digite a chave..." autocomplete="off">
+
+    <button onclick="verificar()">ENTRAR</button>
+
+    <div class="erro" id="erro">
+      Vocês são fracos...
+    </div>
+  </div>
+</section>
+
+<section class="tela" id="paginaFinal">
+  <div class="caixa" style="max-width:95%;">
+    <h1 class="titulo-glitch">EM MEU OBJETO</h1>
+
+    <div class="charada">
+      Você encontrou a chave...<br>
+      Agora descubra o objeto oculto.
+    </div>
+
+    <div class="imagem-charada">
+      <img src="charada.png">
+    </div>
+
+    <div class="segundaResposta">
+      <input id="respostaFinal" placeholder="Digite a resposta..." autocomplete="off">
+
+      <button onclick="verificarResposta()">CONFIRMAR</button>
+
+      <div class="erro" id="erroResposta">
+        Leia novamente a tarefa...
+      </div>
+
+      <div class="mensagemFinal" id="mensagemFinal">
+        JUNTE SUA EQUIPE<br><br>
+        ENTREGUE UMA CRUZ AO VALAK<br><br>
+        E GRITE O NOME DA SUA EQUIPE!
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="freiraJump">
+  <img src="freira.png">
+</div>
+
+<audio id="grito">
+  <source src="grito.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function normalizarTexto(texto){
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .trim();
+}
+
+function verificar(){
+  let senha = normalizarTexto(document.getElementById("senha").value);
+
+  if(senha === "rosario"){
+    document.body.classList.add("tremer");
+    aparecerFreira();
+
+    setTimeout(()=>{
+      document.body.classList.remove("tremer");
+      document.getElementById("paginaSenha").style.display = "none";
+      document.getElementById("paginaFinal").style.display = "flex";
+    },1800);
+
+  }else{
+    document.getElementById("erro").style.display = "block";
+    document.body.classList.add("tremer");
+
+    setTimeout(()=>{
+      document.body.classList.remove("tremer");
+    },700);
+  }
+}
+
+function verificarResposta(){
+  let resposta = normalizarTexto(document.getElementById("respostaFinal").value);
+
+  if(resposta === "luminaria"){
+    document.getElementById("erroResposta").style.display = "none";
+    document.getElementById("mensagemFinal").style.display = "block";
+    aparecerFreira();
+
+    document.body.classList.add("tremer");
+
+    setTimeout(()=>{
+      document.body.classList.remove("tremer");
+    },1200);
+
+  }else{
+    document.getElementById("erroResposta").style.display = "block";
+    document.body.classList.add("tremer");
+
+    setTimeout(()=>{
+      document.body.classList.remove("tremer");
+    },700);
+  }
+}
+
+function aparecerFreira(){
+  let tela = document.getElementById("freiraJump");
+  tela.style.opacity = "1";
+  document.body.classList.add("tremer");
+
+  let audio = document.getElementById("grito");
+  audio.currentTime = 0;
+  audio.volume = 1;
+  audio.play();
+
+  setTimeout(()=>{
+    tela.style.opacity = "0";
+    document.body.classList.remove("tremer");
+  },900);
+}
+
+setInterval(()=>{
+  let paginaFinalAberta = document.getElementById("paginaFinal").style.display === "flex";
+
+  if(paginaFinalAberta && Math.random() < 0.35){
+    aparecerFreira();
+  }
+},12000);
+
+let cruzes = document.querySelectorAll(".cruz");
+
+setInterval(()=>{
+  cruzes.forEach(cruz=>{
+    if(Math.random() < 0.4){
+      cruz.classList.add("girar");
+
+      setTimeout(()=>{
+        cruz.classList.remove("girar");
+      },1800);
+    }
+  });
+},5000);
+</script>
+
+</body>
+</html>
